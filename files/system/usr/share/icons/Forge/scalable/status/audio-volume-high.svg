@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="volCone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C8D7E6"/>
+      <stop offset="100%" stop-color="#9EB4CA"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#volCone)" d="M18 46h18l24-20a5 5 0 0 1 8 4v68a5 5 0 0 1-8 4L36 82H18a6 6 0 0 1-6-6V52a6 6 0 0 1 6-6Z"/>
+  <path d="M82 44a26 26 0 0 1 0 40" fill="none" stroke="#B0C3D6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M96 29a46 46 0 0 1 0 70" fill="none" stroke="#718BA4" stroke-width="9" stroke-linecap="round"/>
+</svg>

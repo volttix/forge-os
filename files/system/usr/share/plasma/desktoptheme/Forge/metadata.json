@@ -1,0 +1,9 @@
+{
+  "KPlugin": {
+    "Id": "Forge",
+    "Name": "Forge",
+    "Description": "The default desktop theme for Forge OS",
+    "Version": "1.0",
+    "License": "GPL-3.0-or-later"
+  }
+}

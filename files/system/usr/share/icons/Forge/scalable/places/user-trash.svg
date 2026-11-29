@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="trashBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8D7E6"/>
+      <stop offset="50%" stop-color="#B0C3D6"/>
+      <stop offset="100%" stop-color="#8FA6BD"/>
+    </linearGradient>
+    <linearGradient id="trashLid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9EB4CA"/>
+      <stop offset="100%" stop-color="#718BA4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#trashBody)" d="M30 38h68l-5 64a12 12 0 0 1-12 11H47a12 12 0 0 1-12-11Z"/>
+  <path fill="url(#trashLid)" d="M48 14h32a6 6 0 0 1 6 6v5H42v-5a6 6 0 0 1 6-6ZM24 25h80a6 6 0 0 1 6 6v3a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6v-3a6 6 0 0 1 6-6Z"/>
+  <rect x="48" y="50" width="8" height="46" rx="4" fill="#26313A" opacity="0.75"/>
+  <rect x="72" y="50" width="8" height="46" rx="4" fill="#26313A" opacity="0.75"/>
+</svg>

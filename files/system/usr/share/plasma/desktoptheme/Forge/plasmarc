@@ -1,0 +1,8 @@
+[Theme]
+FallbackTheme=default
+
+[Wallpaper]
+defaultWallpaperTheme=Forge-01
+defaultFileSuffix=.png
+defaultWidth=3840
+defaultHeight=2160

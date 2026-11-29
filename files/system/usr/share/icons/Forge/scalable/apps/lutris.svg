@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="leftPageShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B0C3D6"/>
+      <stop offset="75%" stop-color="#A6BBD0"/>
+      <stop offset="100%" stop-color="#8FA6BD"/>
+    </linearGradient>
+    <linearGradient id="pageCurlShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8D7E6"/>
+      <stop offset="100%" stop-color="#9EB4CA"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#leftPageShade)" d="M24 30h30a10 10 0 0 1 10 10v58H24a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10Z"/>
+  <path fill="#B0C3D6" d="M74 30h30a10 10 0 0 1 10 10v48a10 10 0 0 1-10 10H64V40a10 10 0 0 1 10-10Z"/>
+  <path fill="#8199B2" d="M64 38c0-6 5-8 12-8h20a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H72c-4 0-8 2-8 5V38Z"/>
+  <path fill="url(#pageCurlShade)" d="M84 20c5 0 10 4 10 10v32c0 16-12 24-26 28 7-3 10-10 6-15-2-3-7-4-8-8-1-5 4-9 8-15 6-9 10-20 10-32Z"/>
+</svg>
