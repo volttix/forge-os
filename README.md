@@ -1,9 +1,8 @@
 # Forge OS
 <img src="https://github.com/user-attachments/assets/61b44b82-7515-4b7d-a807-3a0a017fee40" alt="Project Logo" width="80" />
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/volttix/forge-os/blob/main/LICENSE)
-<a href="https://deepwiki.com/volttix/forge-os"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-![GitHub Repo stars](https://img.shields.io/github/stars/volttix/forge-os)
-<a href="https://github.com/volttix/forge-os/releases/latest">
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://github.com/volttix/forge-os/blob/main/LICENSE)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blueviolet?style=flat-square)](https://deepwiki.com/volttix/forge-os)
+[![GitHub Repo stars](https://img.shields.io/github/stars/volttix/forge-os?style=flat-square)](https://github.com/volttix/forge-os/stargazers)
         <img src="https://img.shields.io/github/downloads/volttix/forge-os/total"
              alt="GitHub all releases downloads" >
     </a>
