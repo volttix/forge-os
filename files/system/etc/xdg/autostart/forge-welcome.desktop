@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Forge Welcome
+Comment=First-run welcome screen for Forge OS
+Exec=/usr/bin/python3 /usr/share/forge/welcome/forge-welcome.py --first-run
+Icon=forge-os
+Terminal=false
+Type=Application
+X-KDE-autostart-phase=1

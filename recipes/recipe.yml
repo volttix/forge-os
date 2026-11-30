@@ -21,8 +21,21 @@ modules:
     install:
       packages:
         - micro
+        - git
         - starship
         - breeze-icon-theme
+        - python3-pyside6
+        # Gaming performance
+        - gamemode
+        - gamemode.i686
+        - mangohud
+        - mangohud.i686
+        - gamescope
+        - vulkan-tools
+        - steam-devices
+        # 32-bit graphics compatibility
+        - mesa-dri-drivers.i686
+        - mesa-vulkan-drivers.i686
     remove:
       packages:
         - firefox
@@ -34,6 +47,16 @@ modules:
         scope: system
         install:
           - org.mozilla.firefox
+          # Streaming and video editing
+          - com.obsproject.Studio
+          - org.kde.kdenlive
+          # Programming and productivity
+          - com.vscodium.codium
+          - org.libreoffice.LibreOffice
+          - com.valvesoftware.Steam
+          - com.heroicgameslauncher.hgl
+          - net.lutris.Lutris
+          - net.davidotek.pupgui2
       - scope: user
 
   - type: signing
