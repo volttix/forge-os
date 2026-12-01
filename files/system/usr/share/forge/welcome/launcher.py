@@ -1,7 +1,8 @@
 #!/usr/bin/python3
-"""Native Qt Quick launcher for Forge Welcome."""
+"""Native Qt Quick launcher and safe desktop bridge for Forge Welcome."""
 
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -11,58 +12,79 @@ from PySide6.QtQml import QQmlApplicationEngine
 
 
 class ForgeBackend(QObject):
-    """Small, unprivileged bridge between QML and desktop applications."""
+    """Unprivileged, allow-listed bridge between QML and desktop applications."""
 
     APP_IDS = {
-        "steam": "com.valvesoftware.Steam",
-        "heroic": "com.heroicgameslauncher.hgl",
-        "lutris": "net.lutris.Lutris",
-        "protonup": "net.davidotek.pupgui2",
-        "obs": "com.obsproject.Studio",
-        "kdenlive": "org.kde.kdenlive",
-        "codium": "com.vscodium.codium",
-        "libreoffice": "org.libreoffice.LibreOffice",
-        "firefox": "org.mozilla.firefox",
+        "com.valvesoftware.Steam",
+        "com.heroicgameslauncher.hgl",
+        "net.lutris.Lutris",
+        "net.davidotek.pupgui2",
+        "com.obsproject.Studio",
+        "org.kde.kdenlive",
+        "com.vscodium.codium",
+        "org.libreoffice.LibreOffice",
+        "org.mozilla.firefox",
+    }
+    COMMANDS = {
+        "systemsettings": "systemsettings",
+        "discover": "plasma-discover",
+        "dolphin": "dolphin",
+        "konsole": "konsole",
     }
 
     def __init__(self):
         super().__init__()
         self.config_dir = Path.home() / ".config" / "forge"
+        self._installed_cache = {}
 
     @Slot(str, result=bool)
     def isInstalled(self, app_id):
-        if not app_id:
+        if app_id not in self.APP_IDS:
             return False
-        return subprocess.run(
-            ["flatpak", "info", app_id],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        ).returncode == 0
+        if app_id not in self._installed_cache:
+            try:
+                result = subprocess.run(
+                    ["flatpak", "info", app_id],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=False,
+                    timeout=5,
+                )
+                self._installed_cache[app_id] = result.returncode == 0
+            except (OSError, subprocess.TimeoutExpired):
+                self._installed_cache[app_id] = False
+        return self._installed_cache[app_id]
 
     @Slot(str, result=bool)
     def launchFlatpak(self, app_id):
-        if not self.isInstalled(app_id):
+        if app_id not in self.APP_IDS or not self.isInstalled(app_id):
             return False
-        return subprocess.Popen(
-            ["flatpak", "run", app_id],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        ) is not None
+        try:
+            subprocess.Popen(
+                ["flatpak", "run", app_id],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            return True
+        except OSError:
+            self._installed_cache[app_id] = False
+            return False
 
     @Slot(str, result=bool)
     def openApplication(self, command):
-        allowed = {
-            "systemsettings": ["systemsettings"],
-            "discover": ["plasma-discover"],
-            "dolphin": ["dolphin"],
-            "konsole": ["konsole"],
-        }
-        args = allowed.get(command)
-        if not args:
+        executable = self.COMMANDS.get(command)
+        if not executable or not shutil.which(executable):
             return False
         try:
-            subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(
+                [executable],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
             return True
         except OSError:
             return False
@@ -70,21 +92,24 @@ class ForgeBackend(QObject):
     @Slot(result=str)
     def version(self):
         identity = Path("/usr/share/forge/identity.conf")
-        if identity.exists():
+        try:
             for line in identity.read_text(encoding="utf-8").splitlines():
                 if line.startswith("VERSION="):
                     return line.partition("=")[2].strip().strip('"')
+        except OSError:
+            pass
         return "0.1.0"
 
     @Slot(result=bool)
     def setupComplete(self):
-        return (self.config_dir / "welcome-complete").exists()
+        return (self.config_dir / "welcome-complete").is_file()
 
     @Slot(result=bool)
     def completeSetup(self):
         try:
             self.config_dir.mkdir(parents=True, exist_ok=True)
-            (self.config_dir / "welcome-complete").touch()
+            marker = self.config_dir / "welcome-complete"
+            marker.write_text("completed\n", encoding="utf-8")
             return True
         except OSError:
             return False

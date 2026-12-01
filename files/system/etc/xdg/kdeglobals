@@ -1,10 +1,10 @@
 [General]
 ColorScheme=ForgeDark
 Name=Forge OS
-widgetStyle=Breeze
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
 
 [KDE]
-LookAndFeelPackage=com.forge.desktop
+widgetStyle=Breeze
 
 [Icons]
 Theme=Forge

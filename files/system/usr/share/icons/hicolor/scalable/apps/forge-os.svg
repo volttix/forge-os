@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
-  <title id="title">Forge OS logo</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <g fill="#91A9C2">
-    <rect x="16" y="14" width="68" height="22" rx="7" />
-    <rect x="16" y="40" width="49" height="22" rx="7" />
-    <rect x="16" y="66" width="22" height="22" rx="7" />
+    <rect x="18" y="18" width="40" height="40" rx="11"/>
+    <rect x="70" y="18" width="40" height="40" rx="11"/>
+    <rect x="18" y="70" width="40" height="40" rx="11"/>
   </g>
+  <rect x="70" y="70" width="40" height="40" rx="11" fill="#343D48"/>
 </svg>
