@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forge Files
+GenericName=File Manager
+Comment=Browse files and folders
+Exec=dolphin
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileManager;
+StartupNotify=true

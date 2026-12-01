@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forge Software
+GenericName=Software Manager
+Comment=Install and manage applications and system updates
+Exec=plasma-discover
+Icon=plasmadiscover
+Terminal=false
+Categories=System;PackageManager;
+StartupNotify=true
