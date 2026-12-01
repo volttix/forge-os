@@ -4,3 +4,5 @@ cosign.private
 *.iso
 *.iso-CHECKSUM
 cosign.key
+
+/cosign.key
