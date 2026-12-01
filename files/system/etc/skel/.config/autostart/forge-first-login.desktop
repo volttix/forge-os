@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Forge First Login Setup
+Comment=Apply Forge desktop defaults for this user
+Exec=/usr/libexec/forge/apply-first-login-theme.sh
+Icon=forge-os
+Terminal=false
+OnlyShowIn=KDE;
+X-KDE-autostart-after=panel

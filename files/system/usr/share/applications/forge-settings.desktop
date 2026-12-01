@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forge Settings
+GenericName=System Settings
+Comment=Configure your Forge OS desktop
+Exec=systemsettings
+Icon=preferences-system
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

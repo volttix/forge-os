@@ -1,0 +1,10 @@
+[General]
+ColorScheme=ForgeDark
+Name=Forge OS
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+
+[KDE]
+widgetStyle=Breeze
+
+[Icons]
+Theme=Forge

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Forge Terminal
+GenericName=Terminal Emulator
+Comment=Open a command-line session
+Exec=konsole
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupNotify=true

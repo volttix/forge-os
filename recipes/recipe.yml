@@ -24,7 +24,10 @@ modules:
         - git
         - starship
         - breeze-icon-theme
+        # Forge Welcome: Python / Qt Quick / KDE Kirigami
         - python3-pyside6
+        - kf6-kirigami
+        - qt6-qtdeclarative
         # Gaming performance
         - gamemode
         - gamemode.i686
@@ -53,6 +56,7 @@ modules:
           # Programming and productivity
           - com.vscodium.codium
           - org.libreoffice.LibreOffice
+          # Gaming
           - com.valvesoftware.Steam
           - com.heroicgameslauncher.hgl
           - net.lutris.Lutris

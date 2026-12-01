@@ -1,8 +1,10 @@
 [Desktop Entry]
+Type=Application
 Name=Forge Welcome
-Comment=Explore and configure Forge OS
-Exec=/usr/bin/python3 /usr/share/forge/welcome/forge-welcome.py
+GenericName=Welcome to Forge OS
+Comment=Set up and explore your Forge OS desktop
+Exec=/usr/bin/python3 /usr/share/forge/welcome/launcher.py
 Icon=forge-os
 Terminal=false
-Type=Application
-Categories=System;
+Categories=System;Settings;
+StartupNotify=true
